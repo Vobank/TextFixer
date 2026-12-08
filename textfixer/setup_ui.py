@@ -68,7 +68,7 @@ class Api:
         src = dicts.source(self._cfg)
         return {"langs": langs, "groups": [(gid, group_name(gid)) for gid, _ in GROUPS],
                 "selected": sel, "strings": table(),
-                "system": [c for c in dicts.system_langs() if any(l["code"] == c for l in langs)],
+                "system": [c for c in dicts.system_langs() if any(lg["code"] == c for lg in langs)],
                 "first_run": self._first_run, "offline": not avail,
                 "unpublished": "/OWNER/" in src}
 
@@ -198,11 +198,11 @@ def run_tk(api):
     sb.pack(side="right", fill="y")
     chosen = set(st["selected"] or st["system"])
     vars_ = {}
-    for l in st["langs"]:
-        v = tk.BooleanVar(value=l["code"] in chosen)
-        vars_[l["code"]] = v
-        size = f'  ·  {l["size"] / 1048576:.0f} {t("mb")}' if l["size"] else ""
-        tk.Checkbutton(inner, text=f'{l["native"]} — {l["name"]}{size}', variable=v,
+    for lg in st["langs"]:
+        v = tk.BooleanVar(value=lg["code"] in chosen)
+        vars_[lg["code"]] = v
+        size = f'  ·  {lg["size"] / 1048576:.0f} {t("mb")}' if lg["size"] else ""
+        tk.Checkbutton(inner, text=f'{lg["native"]} — {lg["name"]}{size}', variable=v,
                        fg="#f3f4f8", bg="#11131c", selectcolor="#2b2f45", activebackground="#11131c",
                        activeforeground="#fff", font=("Segoe UI", 11), anchor="w").pack(fill="x")
     status = tk.Label(root, text="", fg="#9aa0b4", bg="#11131c", font=("Segoe UI", 10))

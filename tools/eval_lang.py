@@ -34,7 +34,7 @@ def main():
     eng.user.save = lambda: None
     m = eng.models[a.lang]
     rnd = random.Random(3)
-    lines = [l for l in open(a.holdout, encoding="utf-8").read().splitlines() if l.strip()]
+    lines = [ln for ln in open(a.holdout, encoding="utf-8").read().splitlines() if ln.strip()]
     rnd.shuffle(lines)
     neigh = {}
     for x, y in m.em[1]:

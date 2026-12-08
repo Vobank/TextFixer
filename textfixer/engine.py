@@ -18,7 +18,6 @@ Word language: script + active window's keyboard layout + language of recent wor
 """
 
 import os
-import re
 import gzip
 import json
 import math
