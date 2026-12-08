@@ -51,7 +51,7 @@ def main():
     langs = [c for c in LANGS if not man or c in man]
     with cf.ThreadPoolExecutor(12) as ex:
         rows = list(ex.map(row, langs))
-    text = f"""# Third-party data
+    text = """# Third-party data
 
 The TextFixer code is distributed under the MIT license (see `LICENSE`). **T9 dictionaries** (`<lang>.pkl.gz`
 in GitHub Releases) are derived data from open sources; each dictionary is distributed

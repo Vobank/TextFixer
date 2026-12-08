@@ -275,13 +275,13 @@ def _msaa_caret(hwnd):
         return None
     vtbl = ctypes.cast(ptr, ctypes.POINTER(ctypes.POINTER(ctypes.c_void_p))).contents
     try:
-        l, t, w, h = ctypes.c_long(), ctypes.c_long(), ctypes.c_long(), ctypes.c_long()
+        left, t, w, h = ctypes.c_long(), ctypes.c_long(), ctypes.c_long(), ctypes.c_long()
         var = _VARIANT()
         var.vt = 3                                                  # VT_I4, CHILDID_SELF
-        hr = _ACC_LOCATION(vtbl[22])(ptr, ctypes.byref(l), ctypes.byref(t),
+        hr = _ACC_LOCATION(vtbl[22])(ptr, ctypes.byref(left), ctypes.byref(t),
                                      ctypes.byref(w), ctypes.byref(h), var)
-        if hr == 0 and (l.value or t.value) and h.value > 0:
-            return l.value, t.value + h.value
+        if hr == 0 and (left.value or t.value) and h.value > 0:
+            return left.value, t.value + h.value
     finally:
         _RELEASE(vtbl[2])(ptr)
     return None
